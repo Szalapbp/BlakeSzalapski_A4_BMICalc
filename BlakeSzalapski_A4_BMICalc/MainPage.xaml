@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BlakeSzalapski_A4_BMICalc.MainPage"
+             Padding="20">
+
+    <Grid RowSpacing="20">
+
+        <!-- Grid row definitions for gender label, gender images, weight label, weight slider, 
+        weight value, height label, height slider, height value, calculate button, BMI result, BMI status, and recommendation. -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Select Gender label -->
+        <Label Grid.Row="0"
+               Text="Select Gender"
+               FontSize="20"
+               HorizontalOptions="Center" />
+
+        <!-- Gender selection grid row -->
+        <Grid Grid.Row="1" ColumnSpacing="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Male selection and image -->
+            <Border Grid.Column="0"
+                    x:Name="MaleBorder"
+                    Stroke="Transparent"
+                    StrokeThickness="3"
+                    Padding="5"
+                    Background="Transparent"
+                    StrokeShape="RoundRectangle 10">
+                <Image Source="male.jpg" HeightRequest="120">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="Male_Tapped" />
+                    </Image.GestureRecognizers>
+                </Image>
+            </Border>
+
+            <!-- Female selection and image -->
+            <Border Grid.Column="1"
+                    x:Name="FemaleBorder"
+                    Stroke="Transparent"
+                    StrokeThickness="3"
+                    Padding="5"
+                    Background="Transparent"
+                    StrokeShape="RoundRectangle 10">
+                <Image Source="female.jpg" HeightRequest="120">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="Female_Tapped" />
+                    </Image.GestureRecognizers>
+                </Image>
+            </Border>
+        </Grid>
+
+        <!-- Weight label, slider, and default value -->
+        <Label Grid.Row="2" Text="Weight (lbs)" FontSize="18" />
+        <Slider Grid.Row="3" x:Name="WeightSlider" Minimum="0" Maximum="400" Value="90" ValueChanged="OnSliderChanged" />
+        <Label Grid.Row="4" x:Name="WeightLabel" Text="Weight: 90 lbs" />
+
+        <!-- Height label, slider, and default value -->
+        <Label Grid.Row="5" Text="Height (inches)" FontSize="18" />
+        <Slider Grid.Row="6" x:Name="HeightSlider" Minimum="0" Maximum="100" Value="50" ValueChanged="OnSliderChanged" />
+        <Label Grid.Row="7" x:Name="HeightLabel" Text="Height: 50 in" />
+
+        <!-- Calculate Button -->
+        <Button Grid.Row="8"
+                Text="Calculate BMI"
+                Clicked="CalculateBMI_Clicked"
+                BackgroundColor="DarkBlue"
+                TextColor="White" />
+
+        <!-- Results for BMI, Status, and recommendation -->
+        <Label Grid.Row="9" x:Name="BMIResultLabel" FontSize="22" TextColor="Purple" />
+        <Label Grid.Row="10" x:Name="StatusLabel" FontSize="18" />
+        <Label Grid.Row="11" x:Name="RecommendationLabel" FontSize="16" />
+
+    </Grid>
+</ContentPage>
